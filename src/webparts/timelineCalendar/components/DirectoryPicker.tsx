@@ -1,8 +1,10 @@
 import * as React from 'react';
 //import { IPersonaSharedProps } from '@fluentui/react/lib/Persona'; //IPersonaProps
 import { NormalPeoplePicker, IBasePickerSuggestionsProps, IBasePickerStyles, //ValidationState,
-    IPeoplePickerItemSelectedProps, PeoplePickerItem } from '@fluentui/react/lib/Pickers';
-import { IPersonaProps } from './IConfigurationItems';
+    //IPeoplePickerItemSelectedProps, PeoplePickerItem, 
+    } from '@fluentui/react/lib/Pickers';
+import { IExtendedPersonaProps } from './IConfigurationItems';
+//import { IPersonaProps } from '@fluentui/react/lib/Persona'; //Will "overwrite" IPersonaProps from this
 import { MSGraphClientV3,} from '@microsoft/sp-http';
 import { GraphError } from '@microsoft/microsoft-graph-client'
 import * as MicrosoftGraph from '@microsoft/microsoft-graph-types';
@@ -11,9 +13,9 @@ import { DefaultButton } from '@fluentui/react/lib/Button'; //PrimaryButton
 
 interface IDirectoryPickerProps {
   getGraphScopes: () => string[];
-  onChange: (items:IPersonaProps[]) => void;
-  selectedPersonas: IPersonaProps[];
-  initialSuggestions: IPersonaProps[];
+  onChange: (items:IExtendedPersonaProps[]) => void;
+  selectedPersonas: IExtendedPersonaProps[];
+  initialSuggestions: IExtendedPersonaProps[];
   graphClient: Promise<MSGraphClientV3>;
   disabled: boolean;
   //uniqueId: string;
@@ -24,7 +26,7 @@ export interface IDirectoryPickerState {
     //loading: boolean;
     //options: IDropdownOption[];
     //recentlyUsed: any[];
-    selected: IPersonaProps[];
+    selected: IExtendedPersonaProps[];
     directoryListing: any[];
     error: string;
     graphPermissionsErrorHeader: string;
@@ -98,7 +100,7 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
           }
         }
 
-        const onInputChanged = (filterText: string, currentPersonas: IPersonaProps[], limitResults?: number): IPersonaProps[] | Promise<IPersonaProps[]> => {
+        const onInputChanged = (filterText: string): IExtendedPersonaProps[] | Promise<IExtendedPersonaProps[]> => {
           if (filterText) {
             //*Filter* for users instead of search
             //const filterQuery = `(startswith(displayName,'${filterText}') or startswith(mailNickname,'${filterText}') or startswith(mail,'${filterText}'))`;
@@ -127,7 +129,7 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
                   }
                   else {
                     const users:MicrosoftGraph.User[] = response.value;
-                    const personas:IPersonaProps[] = users.map((user:MicrosoftGraph.User, index:number) => {
+                    const personas:IExtendedPersonaProps[] = users.map((user:MicrosoftGraph.User, index:number) => {
                         return {
                             key: user.id,
                             mail: user.mail,
@@ -172,7 +174,7 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
                   }
                   else {
                     const groups:MicrosoftGraph.Group[] = response.value;
-                    const personas:IPersonaProps[] = groups.map((group:MicrosoftGraph.Group, index:number) => {
+                    const personas:IExtendedPersonaProps[] = groups.map((group:MicrosoftGraph.Group, index:number) => {
                         return {
                             key: group.id,
                             mail: group.mail,
@@ -203,11 +205,11 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
               //values[0] == "Insufficient privileges to complete the operation."
 
               //Check if *array* objects were returned instead of *string* error messages
-              let personas:IPersonaProps[] = [];
+              let personas:IExtendedPersonaProps[] = [];
               if (Array.isArray(values[0])) //typeof values[0] == "object"
-                personas = personas.concat(values[0] as IPersonaProps[]);
+                personas = personas.concat(values[0] as IExtendedPersonaProps[]);
               if (Array.isArray(values[1])) //typeof values[1] == "object"
-                personas = personas.concat(values[1] as IPersonaProps[]);
+                personas = personas.concat(values[1] as IExtendedPersonaProps[]);
 
               //Check if actual error message is in storage (repeat API queries instead return "Token request previously failed")
               if (values[0] === "Token request previously failed")
@@ -302,14 +304,14 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
         };
         
         //Show the suggestions
-        const returnMostRecentlyUsed = (currentPersonas: IPersonaProps[]): IPersonaProps[] | Promise<IPersonaProps[]> => {
+        /*const returnMostRecentlyUsed = (selectedItems?: IExtendedPersonaProps[]): IExtendedPersonaProps[] | Promise<IExtendedPersonaProps[]> => {
           return this.props.initialSuggestions;
-          //return filterPromise(this.removeDuplicates(this.props.initialSuggestions, currentPersonas));
+          //return filterPromise(this.removeDuplicates(this.props.initialSuggestions, selectedItems));
           //this.state.recentlyUsed
-        };
+        };*/
       
         //When a selection (or removal) is made
-        const onChange = (items: IPersonaProps[]): void => {  
+        const onChange = (items: IExtendedPersonaProps[]): void => {  
           this.setState({
             selected: items
             //directoryListing: null //could clear for some scenarios
@@ -342,21 +344,22 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
           }
         }
 
-        const onBeforeRenderItem = (props: IPeoplePickerItemSelectedProps) => { //IPickerItemProps<IPersonaProps>
-          const newProps = {
+        //const onBeforeRenderItem = (props: IPickerItemProps<IExtendedPersonaProps>) => {
+        /*const onBeforeRenderItem = (props: IPeoplePickerItemSelectedProps) => {
+          const newProps: IPeoplePickerItemSelectedProps = {
             ...props,
             item: {
               ...props.item,
               //@ts-ignore (for mail prop)
-              secondaryText: props.item.mail, //need to "override" here?
+              //secondaryText: props.item.mail, //need to "override" here?
               //title: "Some specified title", to force a browser tooltip
-              //ValidationState: ValidationState.valid, //doesn't seem to be needed
+              ValidationState: ValidationState.valid, //doesn't seem to be needed
               showSecondaryText: true
-            },
+            } as any,
           };
       
           return <PeoplePickerItem {...newProps} />;
-        };
+        };*/
 
         const pickerStyles: Partial<IBasePickerStyles> = { root : { "backgroundColor": "white" }};
         return (
@@ -367,15 +370,15 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
                 onResolveSuggestions={onInputChanged}
                 selectedItems={this.state.selected}
                 itemLimit={1}
-                onEmptyResolveSuggestions={returnMostRecentlyUsed}
+                ////was using: onEmptyResolveSuggestions={returnMostRecentlyUsed}
                 //getTextFromItem={this.getTextFromItem}
                 pickerSuggestionsProps={suggestionProps}
                 className={'ms-PeoplePicker'}
                 removeButtonAriaLabel={'Remove'}
                 //onValidateInput={this.validateInput} //Uncomment to allow any text input with enter key to "resolve" input
                 //onItemSelected={} ????
-                onRenderItem={onBeforeRenderItem} //adjust how selected items appear (show their email)
-                onChange={onChange}
+                ////was using: onRenderItem={onBeforeRenderItem} //adjust how selected items appear (show their email)
+                onChange={onChange as any}
                 inputProps={{
                     //onBlur: (ev: React.FocusEvent<HTMLInputElement>) => console.log('onBlur called'),
                     //onFocus: (ev: React.FocusEvent<HTMLInputElement>) => console.log('onFocus called'),
@@ -412,7 +415,7 @@ export default class AsyncDropdown extends React.Component<IDirectoryPickerProps
         )
     }
     
-    /*private getTextFromItem(persona: IPersonaProps): string {
+    /*private getTextFromItem(persona: IExtendedPersonaProps): string {
         console.log("inside getTextFromItem");
         return persona.text as string;
     }*/

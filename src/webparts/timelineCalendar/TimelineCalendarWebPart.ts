@@ -9,7 +9,7 @@ import { IReadonlyTheme } from '@microsoft/sp-component-base';
 import * as strings from 'TimelineCalendarWebPartStrings';
 import TimelineCalendar from './components/TimelineCalendar';
 import { ITimelineCalendarProps } from './components/ITimelineCalendarProps';
-import { ICalendarItem, IPersonaProps, IMemberOfResult, ICategoryItem, IGroupItem, IListItem } from './components/IConfigurationItems';
+import { ICalendarItem, IExtendedPersonaProps, IMemberOfResult, ICategoryItem, IGroupItem, IListItem } from './components/IConfigurationItems';
 
 import { PropertyFieldCollectionData, CustomCollectionFieldType, ICustomDropdownOption, ICustomCollectionField } from "@pnp/spfx-property-controls/lib/PropertyFieldCollectionData";
 import { PropertyFieldNumber } from '@pnp/spfx-property-controls/lib/PropertyFieldNumber';
@@ -65,7 +65,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
     lists: {} as any,
     views: {} as any,
     fields: {} as any,
-    memberOf: [] as IPersonaProps[],
+    memberOf: [] as IExtendedPersonaProps[],
     calendars: {} as any,
     calFilterQuery: {} as any
   };
@@ -237,7 +237,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
         buildDivStyles: this.buildDivStyles.bind(this),
         context: this.context,
         graphClient: this._graphClient,
-        getGraphScopes: this.getGraphScopes.bind(this),
+        getGraphScopes: this.getGraphScopes(), //.bind(this),
         domElement: this.domElement,
         minDays: this.properties.minDays,
         maxDays: this.properties.maxDays,
@@ -284,7 +284,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
               this.dataCache.memberOf = response.value.filter((value:IMemberOfResult, index:number) => {
                 //return (value['@odata.type'] == '#microsoft.graph.group');
                 return (value.visibility != null);
-              }).map((value:IMemberOfResult, index:number):IPersonaProps => {
+              }).map((value:IMemberOfResult, index:number):IExtendedPersonaProps => {
                 return {
                   key: value.id,
                   //imageInitials: '',
@@ -1980,7 +1980,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             initialSuggestions: this.dataCache.memberOf,
                             graphClient: this._graphClient,
                             getGraphScopes: this.getGraphScopes.bind(this),
-                            onChange: (items:IPersonaProps[]) => {
+                            onChange: (items:IExtendedPersonaProps[]) => {
                               if (items.length === 0) {
                                 //neither helped
                                 onCustomFieldValidation(field.id, ''); //"" empty doesn't prevent
@@ -1993,7 +1993,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                                   text: items[0].text,
                                   mail: items[0].mail,
                                   personaType: items[0].personaType
-                                } as IPersonaProps];
+                                } as IExtendedPersonaProps];
                                 onCustomFieldValidation(field.id, '');
                                 onUpdate(field.id, item);
                               }

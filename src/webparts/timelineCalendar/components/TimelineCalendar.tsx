@@ -5,8 +5,8 @@ import { ITimelineCalendarProps } from './ITimelineCalendarProps';
 //import { escape } from '@microsoft/sp-lodash-subset';
 //import window as any;
 
-import 'vis-timeline/dist/vis-timeline-graph2d.min.css';
-import './VisStyleOverrides';
+//import 'vis-timeline/dist/vis-timeline-graph2d.min.css';
+//import './VisStyleOverrides';
 import { DataSet } from 'vis-data';
 import { Timeline } from 'vis-timeline'; //, TimelineOptions
 //import { TagItemSuggestion } from 'office-ui-fabric-react';
@@ -76,7 +76,7 @@ export default class TimelineCalendar extends React.Component<ITimelineCalendarP
         const divWrapper = document.createElement("div");
         //Put description html into element so we can use querySelectorAll
         divWrapper.innerHTML = strText;
-        divWrapper.querySelectorAll("*").forEach((elem: HTMLElement) => {
+        divWrapper.querySelectorAll("*").forEach((elem: Element) => {
           if (elem.textContent && elem.textContent.length > 500)
             elem.textContent = elem.textContent.substring(0, 500) + "...";
         });
@@ -206,6 +206,7 @@ export default class TimelineCalendar extends React.Component<ITimelineCalendarP
         filter: (item:any) => {
           if (item.type != "background") { //ignore weekend and special holiday events
             //Was checking (item.start.toISOString().substring(0, 10) == item.end.toISOString().substring(0, 10)), but the ISO time zone threw off some events
+            //FIX THIS:
             if (this.props.singleDayAsPoint && (item.end == null || item.start.toLocaleDateString() === item.end.toLocaleDateString())) //localDate == "11/27/2023"
               item.type = "point";
             else
@@ -1131,8 +1132,8 @@ export default class TimelineCalendar extends React.Component<ITimelineCalendarP
 
         if (shownGroups.length === 1) {
           //Process each group boxes
-          bottomGroupsBar.querySelectorAll("div.vis-item").forEach((groupElem:HTMLElement) => {
-            processBottomBarItem(groupElem);
+          bottomGroupsBar.querySelectorAll("div.vis-item").forEach((groupElem:Element) => {
+            processBottomBarItem(groupElem as HTMLElement);
           })
           bottomGroupsBar.style.display = "none";
           return; //exit
@@ -1440,8 +1441,8 @@ export default class TimelineCalendar extends React.Component<ITimelineCalendarP
         const activeLegendBoxes = legendBar.querySelectorAll(".legendBox:not(.gray)");
         if (activeLegendBoxes.length === 1 && childElem.classList.contains("gray") === false) {
           //Restore all inactive categories
-          legendBar.querySelectorAll(".legendBox.gray").forEach((elem:HTMLElement) => {
-            elem.click();
+          legendBar.querySelectorAll(".legendBox.gray").forEach((elem:Element) => {
+            (elem as HTMLElement).click();
           });
 
           return; //exit
@@ -1454,9 +1455,9 @@ export default class TimelineCalendar extends React.Component<ITimelineCalendarP
         }
         
         //Hide all other ACTIVE categories
-        activeLegendBoxes.forEach((elem:HTMLElement) => {
+        activeLegendBoxes.forEach((elem:Element) => {
           if (childElem !== elem)
-            elem.click();
+            (elem as HTMLElement).click();
         });
       }
     });
@@ -1961,11 +1962,11 @@ export default class TimelineCalendar extends React.Component<ITimelineCalendarP
             //Remove padding from first paragraph
             if (firstP)
               firstP.style.marginTop = "0px";
-            divWrapper.querySelectorAll("*").forEach((elem: HTMLElement) => {
+            divWrapper.querySelectorAll("*").forEach((elem: Element) => {
               //Remove white and gray background colors
-              if (elem.style.backgroundColor === "#ffffff" || elem.style.backgroundColor === "rgb(255, 255, 255)" ||
-                    elem.style.backgroundColor === "#dfdfdf")
-                elem.style.backgroundColor = "inherit";
+              if ((elem as HTMLElement).style.backgroundColor === "#ffffff" || (elem as HTMLElement).style.backgroundColor === "rgb(255, 255, 255)" ||
+                    (elem as HTMLElement).style.backgroundColor === "#dfdfdf")
+                (elem as HTMLElement).style.backgroundColor = "inherit";
             });
             fieldValue = divWrapper.outerHTML;
           }
@@ -2818,7 +2819,7 @@ export default class TimelineCalendar extends React.Component<ITimelineCalendarP
       });
     }); //end Graph client
     else {
-      return await new Promise<void>((reject) => { //resolve, reject
+      return await new Promise<void>((resolve, reject) => { //resolve, reject
         //console.log("Flow 3 found, not calling for Outlook calendar")
         reject();
       });
