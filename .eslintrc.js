@@ -23,10 +23,9 @@ module.exports = {
         // STANDARDIZED BY:   @typescript-eslint\eslint-plugin\dist\configs\recommended.json
         //
         // CONFIGURATION:     By default, these are banned: String, Boolean, Number, Object, Symbol
-        '@typescript-eslint/ban-types': [
+        '@typescript-eslint/no-restricted-types': [
           1,
           {
-            'extendDefaults': false,
             'types': {
               'String': {
                 'message': 'Use \'string\' instead',
@@ -157,7 +156,7 @@ module.exports = {
         '@typescript-eslint/no-inferrable-types': 0,
         // STANDARDIZED BY:   @typescript-eslint\eslint-plugin\dist\configs\recommended.json
         // Rationale to disable: declaration of empty interfaces may be helpful for generic types scenarios
-        '@typescript-eslint/no-empty-interface': 0,
+        '@typescript-eslint/no-empty-object-type': 0,
         // RATIONALE:         This rule warns if setters are defined without getters, which is probably a mistake.
         'accessor-pairs': 1,
         // RATIONALE:         In TypeScript, if you write x["y"] instead of x.y, it disables type checking.
@@ -321,9 +320,9 @@ module.exports = {
         // ====================================================================
         // @microsoft/eslint-plugin-spfx
         // ====================================================================
-        '@microsoft/spfx/import-requires-chunk-name': 1,
+        '@rushstack/import-requires-chunk-name': 1,
         '@microsoft/spfx/no-require-ensure': 2,
-        '@microsoft/spfx/pair-react-dom-render-unmount': 1
+        '@rushstack/pair-react-dom-render-unmount': 1
       }
     },
     {

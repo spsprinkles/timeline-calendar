@@ -19,10 +19,10 @@ import { PropertyFieldMonacoEditor } from './components/PropertyFieldMonacoEdito
 import { PropertyPaneWebPartInformation } from '@pnp/spfx-property-controls/lib/PropertyPaneWebPartInformation';
 import { PropertyFieldMessage } from '@pnp/spfx-property-controls/lib/PropertyFieldMessage';
 //import { PropertyPanePropertyEditor } from '@pnp/spfx-property-controls/lib/PropertyPanePropertyEditor';
-import { MessageBarType } from 'office-ui-fabric-react/lib/MessageBar';
+import { MessageBarType } from '@fluentui/react/lib/MessageBar';
 import PnPTelemetry from "@pnp/telemetry-js";
 import MonacoPanelEditor from './components/MonacoPanelEditor';
-import { PanelType, IDropdownOption, DropdownMenuItemType } from 'office-ui-fabric-react';
+import { PanelType, IDropdownOption, DropdownMenuItemType } from '@fluentui/react';
 import AsyncDropdown from './components/AsyncDropdown';
 import { MSGraphClientV3, SPHttpClient, SPHttpClientResponse } from '@microsoft/sp-http';
 import { Guid } from '@microsoft/sp-core-library';
@@ -930,7 +930,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             selectedKey: value,
                             disabled: false,
                             stateKey: item.siteUrl,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null)
                                 onUpdate(field.id, null);
                               else {
@@ -1334,7 +1334,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             selectedKey: value,
                             disabled: false,
                             stateKey: item.list,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null || option.key == "") {
                                 if (item.viewName)
                                   item.viewName = null; //clear it
@@ -1430,7 +1430,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             selectedKey: value,
                             disabled: false,
                             stateKey: item.list,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null)
                                 onUpdate(field.id, null);
                               else
@@ -1539,7 +1539,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             selectedKey: value,
                             disabled: false,
                             stateKey: item.list,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null)
                                 onUpdate(field.id, null);
                               else
@@ -1592,7 +1592,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             selectedKey: value,
                             disabled: false,
                             stateKey: item.list,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null)
                                 onUpdate(field.id, null);
                               else
@@ -1647,7 +1647,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             selectedKey: value,
                             disabled: false,
                             stateKey: item.list,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null || (option != null && option.key == "")) {
                                 //Clear related values (TODO: do this elsewhere)
                                 // if (item.classField)
@@ -1769,7 +1769,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             selectedKey: value,
                             disabled: false,
                             stateKey: item.list,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null || (option != null && option.key == ""))
                                 onUpdate(field.id, null);
                               else
@@ -2016,7 +2016,7 @@ export default class TimelineCalendarWebPart extends BaseClientSideWebPart<ITime
                             disabled: false,
                             stateKey: (item.persona && item.persona[0] ? item.persona[0].key : null),
                             forceNoDelay: true,
-                            onChange: (event:Event, option: IDropdownOption) => {
+                            onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => {
                               if (option == null || (option != null && option.key == "")) {
                                 onUpdate(field.id, null);
                                 //onCustomFieldValidation(field.id, "Calendar must be selected"); //not needed as default seems to automatically be shown

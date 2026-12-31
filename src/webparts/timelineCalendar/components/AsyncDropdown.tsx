@@ -2,7 +2,7 @@ import * as React from 'react';
 //import { Panel, PanelType } from 'office-ui-fabric-react/lib/Panel';
 //import { DefaultButton, PrimaryButton } from 'office-ui-fabric-react/lib/Button';
 //remove /components
-import { Dropdown, IDropdownOption, IDropdownStyles } from 'office-ui-fabric-react/lib/components/Dropdown';
+import { Dropdown, IDropdownOption, IDropdownStyles } from '@fluentui/react/lib/Dropdown';
 //import { Spinner } from 'office-ui-fabric-react';
 //import { IPropertyPaneDropdownOption } from '@microsoft/sp-property-pane';
 //import {SPHttpClient, SPHttpClientResponse} from '@microsoft/sp-http';
@@ -12,7 +12,7 @@ import { Dropdown, IDropdownOption, IDropdownStyles } from 'office-ui-fabric-rea
 interface IAsyncDropdownProps {
   label: string;
   loadOptions: () => Promise<IDropdownOption[]>;
-  onChange: (event: Event, option: IDropdownOption) => void;
+  onChange: (event: React.FormEvent<HTMLDivElement>, option: IDropdownOption) => void;
   selectedKey: string | number;
   disabled: boolean;
   stateKey: string; //Can contain invalid data (bad Site URL) that doesn't match that field's validation
@@ -141,7 +141,7 @@ export default class AsyncDropdown extends React.Component<IAsyncDropdownProps, 
         )
     }
 
-    private onChange(event:Event, option: IDropdownOption): void {
+    private onChange(event: React.FormEvent<HTMLDivElement>, option: IDropdownOption): void {
         this.selectedKey = option.key;
         //Reset previously selected option (specifically for the preselected "Row 1")
         const options: IDropdownOption[] = this.state.options;

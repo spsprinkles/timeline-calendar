@@ -2,8 +2,8 @@
 
 ## ℹ️ Summary
 
-![SPFx 1.17.2](https://img.shields.io/badge/SPFx-1.17.2-green.svg)
-![Node.js v16](https://img.shields.io/badge/Node.js-v16-green.svg)
+![SPFx 1.22.2](https://img.shields.io/badge/SPFx-1.22.2-green.svg)
+![Node.js v22](https://img.shields.io/badge/Node.js-v22-green.svg)
 ![SPO](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 
 The Timeline Calendar web part can pull in data from multiple sources and render them together in a dynamic, filterable timeline view. This includes **SharePoint** lists (and "classic" calendars) as well as **Outlook** calendars (including **Microsoft 365 Group** calendars). Options are available to easily adjust how the timeline behaves, including configuring the tooltip, and there is support for making advanced configuration changes to refine the look and behavior of the timeline.
@@ -13,6 +13,19 @@ The Timeline Calendar web part can pull in data from multiple sources and render
 ## 📖 User Guide
 
 Access the [**user/setup guide**](https://github.com/spsprinkles/timeline-calendar/wiki) for information on the specific options/properties available for customization. This includes details on both basic and advanced uses of the web part.
+
+## Development
+
+Use Node.js >=22.14.0 and <23.0.0, with npm. The SPFx 1.22.2 toolchain uses Heft and TypeScript 5.8.
+
+```sh
+npm ci
+npm run build
+```
+
+`npm run build` performs a clean production build, runs tests, and packages the solution in `sharepoint/solution/timeline-calendar.sppkg`. `npm run package` is an alias for this command.
+
+Use `npm test` for a development build and tests, `npm run clean` to remove generated output, and `npm start` for local development. Before starting locally, trust the development certificate with `npx heft trust-dev-cert` and set your SharePoint URL in [config/serve.json](config/serve.json).
 
 ## 🔑 Graph API Permissions
 

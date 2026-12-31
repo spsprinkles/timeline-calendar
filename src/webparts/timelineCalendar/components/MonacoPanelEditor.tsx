@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Panel, PanelType } from 'office-ui-fabric-react/lib/Panel';
-import { DefaultButton, PrimaryButton } from 'office-ui-fabric-react/lib/Button';
+import { Panel, PanelType } from '@fluentui/react/lib/Panel';
+import { DefaultButton, PrimaryButton } from '@fluentui/react/lib/Button';
 //import { MonacoEditor } from "@pnp/spfx-controls-react/lib/MonacoEditor";
 import { MonacoEditor } from "./MonacoEditor";
 

@@ -5,14 +5,15 @@ import { ITimelineCalendarProps } from './ITimelineCalendarProps';
 //import { escape } from '@microsoft/sp-lodash-subset';
 //import window as any;
 
-//import 'vis-timeline/dist/vis-timeline-graph2d.min.css';
-//import './VisStyleOverrides';
-import { DataSet } from 'vis-data';
-import { Timeline } from 'vis-timeline'; //, TimelineOptions
+import { DataSet } from 'vis-data/peer';
+import { Timeline } from "vis-timeline/peer";
+import 'vis-timeline/styles/vis-timeline-graph2d.min.css';
+import './VisStyleOverrides.global.scss';
+//import { Timeline } from 'vis-timeline'; //, TimelineOptions
 //import { TagItemSuggestion } from 'office-ui-fabric-react';
 import {SPHttpClient, SPHttpClientResponse} from '@microsoft/sp-http';
 import { IFrameDialog, IFrameDialogProps } from "@pnp/spfx-controls-react/lib/IFrameDialog";
-import { DialogType } from 'office-ui-fabric-react/lib/Dialog';
+import { DialogType } from '@fluentui/react/lib/Dialog';
 //import { SPComponentLoader } from '@microsoft/sp-loader';
 import { ICalendarConfigs, ICalendarItem, ICategoryItem, IGroupItem, IListConfigs, IListItem } from './IConfigurationItems';
 import * as Handlebars from 'handlebars';
