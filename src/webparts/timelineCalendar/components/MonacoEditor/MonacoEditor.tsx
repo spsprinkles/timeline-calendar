@@ -37,7 +37,7 @@ export const MonacoEditor: React.FunctionComponent<IMonacoEditorProps> = (props:
               JSON.parse(currentValue);
             }
           } catch (e) {
-            validationErrors.push(e.message);
+            validationErrors.push(e instanceof globalThis.Error ? e.message : String(e));
           }
           console.log(currentValue);
           onValueChange(currentValue, validationErrors);

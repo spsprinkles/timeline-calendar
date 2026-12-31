@@ -1,7 +1,7 @@
-import { IPersonaSharedProps } from '@fluentui/react/lib/Persona'; //Will "overwrite" IPersonaProps from this
+import { IPersonaProps } from '@fluentui/react/lib/Persona'; //Will "overwrite" IPersonaProps from this
 
 //"Overwrite" the expected interface to add properties
-export interface IPersonaProps extends IPersonaSharedProps {
+export interface IExtendedPersonaProps extends IPersonaProps {
     key: string
     mail: string
     personaType: "user" | "group"
@@ -30,7 +30,7 @@ export interface ICalendarConfigs {
 export interface ICalendarItem {
     uniqueId: string
     sortIdx?: number //auto field
-    persona: IPersonaProps[]
+    persona: IExtendedPersonaProps[]
     resource: any
     filter: string
     category: string
