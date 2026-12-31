@@ -7,7 +7,7 @@
       "@microsoft/microsoft-graph-client": "3.0.2",
       "@microsoft/teams-js": "2.24.0"
     },
-    "version": "1.22.2",
+    "version": "1.24.2",
     "useGulp": false,
     "libraryName": "timeline-calendar",
     "libraryId": "fdcba3a4-d4a6-4ac7-a370-98c7d5d8e7db",

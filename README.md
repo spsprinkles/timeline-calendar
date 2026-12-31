@@ -2,8 +2,10 @@
 
 ## ℹ️ Summary
 
-![SPFx 1.22.2](https://img.shields.io/badge/SPFx-1.22.2-green.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
 ![Node.js v22](https://img.shields.io/badge/Node.js-v22-green.svg)
+![Node.js v24](https://img.shields.io/badge/Node.js-v24-green.svg)
+![Node.js v26](https://img.shields.io/badge/Node.js-v26-green.svg)
 ![SPO](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 
 The Timeline Calendar web part can pull in data from multiple sources and render them together in a dynamic, filterable timeline view. This includes **SharePoint** lists (and "classic" calendars) as well as **Outlook** calendars (including **Microsoft 365 Group** calendars). Options are available to easily adjust how the timeline behaves, including configuring the tooltip, and there is support for making advanced configuration changes to refine the look and behavior of the timeline.
@@ -14,9 +16,9 @@ The Timeline Calendar web part can pull in data from multiple sources and render
 
 Access the [**user/setup guide**](https://github.com/spsprinkles/timeline-calendar/wiki) for information on the specific options/properties available for customization. This includes details on both basic and advanced uses of the web part.
 
-## Development
+## 🧑‍💻 Development
 
-Use Node.js >=22.14.0 and <23.0.0, with npm. The SPFx 1.22.2 toolchain uses Heft and TypeScript 5.8.
+Use the above designated Node.js version(s), and note that Heft toolchain is used.
 
 ```sh
 npm ci
